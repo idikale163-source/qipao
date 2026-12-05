@@ -154,6 +154,14 @@ export default function App() {
   };
 
   const roleConfig = config[activeRole];
+  const compDefaults: Record<string, ComponentConfig> = {
+    voice: { url: roleConfig.url, slice: [...roleConfig.slice] as QuadrantValues, pad: [6, 12, 6, 12], patternScale: roleConfig.patternScale, dirty: false },
+    transfer: { url: roleConfig.url, slice: [...roleConfig.slice] as QuadrantValues, pad: [6, 14, 6, 14], patternScale: roleConfig.patternScale, dirty: false },
+    receipt: { url: roleConfig.url, slice: [...roleConfig.slice] as QuadrantValues, pad: [3, 10, 5, 10], patternScale: roleConfig.patternScale, dirty: false, fill: 'background' },
+    schedule: { url: roleConfig.url, slice: [...roleConfig.slice] as QuadrantValues, pad: [10, 16, 10, 16], patternScale: roleConfig.patternScale, dirty: false, fill: 'background' },
+    appcard: { url: roleConfig.url, slice: [...roleConfig.slice] as QuadrantValues, pad: [14, 16, 16, 16], patternScale: roleConfig.patternScale, dirty: false, fill: 'background' },
+    psyche: { url: roleConfig.url, slice: [...roleConfig.slice] as QuadrantValues, pad: [6, 16, 14, 16], patternScale: roleConfig.patternScale, dirty: false, fill: 'background' },
+  };
   const currentComp: ComponentConfig =
     activeComponent === 'bubble'
       ? {
@@ -162,15 +170,15 @@ export default function App() {
           pad: roleConfig.pad,
           patternScale: roleConfig.patternScale,
         }
-      : roleConfig[activeComponent] || {
+      : (roleConfig as any)[activeComponent] || compDefaults[activeComponent] || {
           url: roleConfig.url,
           slice: [...roleConfig.slice],
-          pad: activeComponent === 'voice' ? [6, 12, 6, 12] : [6, 14, 6, 14],
+          pad: [6, 12, 6, 12],
           patternScale: roleConfig.patternScale,
           dirty: false,
         };
 
-  const isCurrentCompDirty = activeComponent !== 'bubble' && Boolean(roleConfig[activeComponent]?.dirty);
+  const isCurrentCompDirty = activeComponent !== 'bubble' && Boolean((roleConfig as any)[activeComponent]?.dirty);
 
   // Update Slice (targets activeComponent)
   const handleUpdateSlice = (index: number, value: number) => {
@@ -191,7 +199,7 @@ export default function App() {
           },
         };
       } else {
-        const compCfg = roleCfg[activeComponent] || {
+        const compCfg = (roleCfg as any)[activeComponent] || {
           url: roleCfg.url,
           slice: [...roleCfg.slice],
           pad: activeComponent === 'voice' ? [6, 12, 6, 12] : [6, 14, 6, 14],
@@ -230,7 +238,7 @@ export default function App() {
           },
         };
       } else {
-        const compCfg = roleCfg[activeComponent] || {
+        const compCfg = (roleCfg as any)[activeComponent] || {
           url: roleCfg.url,
           slice: [...roleCfg.slice],
           pad: activeComponent === 'voice' ? [6, 12, 6, 12] : [6, 14, 6, 14],
@@ -278,7 +286,7 @@ export default function App() {
           },
         };
       } else {
-        const compCfg = roleCfg[activeComponent] || {
+        const compCfg = (roleCfg as any)[activeComponent] || {
           url: roleCfg.url,
           slice: [...roleCfg.slice],
           pad: activeComponent === 'voice' ? [6, 12, 6, 12] : [6, 14, 6, 14],
@@ -297,6 +305,31 @@ export default function App() {
           },
         };
       }
+    });
+  };
+
+  // Update Fill mode (卡片：背景 vs 边框)
+  const handleUpdateFill = (fill: 'border' | 'background' | 'both' | 'layer') => {
+    setConfig((prev) => {
+      const roleCfg = prev[activeRole];
+      const compCfg = (roleCfg as any)[activeComponent] || compDefaults[activeComponent] || {
+        url: roleCfg.url,
+        slice: [...roleCfg.slice],
+        pad: [6, 12, 6, 12],
+        patternScale: roleCfg.patternScale,
+        dirty: true,
+      };
+      return {
+        ...prev,
+        [activeRole]: {
+          ...roleCfg,
+          [activeComponent]: {
+            ...compCfg,
+            fill,
+            dirty: true,
+          },
+        },
+      };
     });
   };
 
@@ -325,7 +358,7 @@ export default function App() {
           },
         };
       } else {
-        const compCfg = roleCfg[activeComponent] || {
+        const compCfg = (roleCfg as any)[activeComponent] || {
           url,
           slice: [...roleCfg.slice],
           pad: activeComponent === 'voice' ? [6, 12, 6, 12] : [6, 14, 6, 14],
@@ -344,6 +377,31 @@ export default function App() {
           },
         };
       }
+    });
+  };
+
+  // Apply new Background URL (仅卡片类：背景图独立于边框图)
+  const handleApplyBgUrl = (url: string) => {
+    setConfig((prev) => {
+      const roleCfg = prev[activeRole];
+      const compCfg = (roleCfg as any)[activeComponent] || compDefaults[activeComponent] || {
+        url: roleCfg.url,
+        slice: [...roleCfg.slice] as QuadrantValues,
+        pad: [6, 12, 6, 12],
+        patternScale: roleCfg.patternScale,
+        dirty: true,
+      };
+      return {
+        ...prev,
+        [activeRole]: {
+          ...roleCfg,
+          [activeComponent]: {
+            ...compCfg,
+            bgUrl: url,
+            dirty: true,
+          },
+        },
+      };
     });
   };
 
@@ -575,6 +633,54 @@ export default function App() {
             >
               <span>💰 转账卡</span>
             </button>
+            <button
+              type="button"
+              id="comp-btn-receipt"
+              onClick={() => setActiveComponent('receipt')}
+              className={`px-2.5 py-1 rounded-md text-xs font-black transition-all flex items-center gap-1 ${
+                activeComponent === 'receipt'
+                  ? 'bg-black text-white shadow-xs'
+                  : 'text-gray-700 hover:text-black'
+              }`}
+            >
+              <span>🧾 回执卡</span>
+            </button>
+            <button
+              type="button"
+              id="comp-btn-schedule"
+              onClick={() => setActiveComponent('schedule')}
+              className={`px-2.5 py-1 rounded-md text-xs font-black transition-all flex items-center gap-1 ${
+                activeComponent === 'schedule'
+                  ? 'bg-black text-white shadow-xs'
+                  : 'text-gray-700 hover:text-black'
+              }`}
+            >
+              <span>📅 日程卡</span>
+            </button>
+            <button
+              type="button"
+              id="comp-btn-appcard"
+              onClick={() => setActiveComponent('appcard')}
+              className={`px-2.5 py-1 rounded-md text-xs font-black transition-all flex items-center gap-1 ${
+                activeComponent === 'appcard'
+                  ? 'bg-black text-white shadow-xs'
+                  : 'text-gray-700 hover:text-black'
+              }`}
+            >
+              <span>🃏 App卡</span>
+            </button>
+            <button
+              type="button"
+              id="comp-btn-psyche"
+              onClick={() => setActiveComponent('psyche')}
+              className={`px-2.5 py-1 rounded-md text-xs font-black transition-all flex items-center gap-1 ${
+                activeComponent === 'psyche'
+                  ? 'bg-black text-white shadow-xs'
+                  : 'text-gray-700 hover:text-black'
+              }`}
+            >
+              <span>🧠 心象卡</span>
+            </button>
           </div>
 
           {/* 3. 调节线切换 (拉伸线 vs 留白线) */}
@@ -666,6 +772,8 @@ export default function App() {
               textColor={roleConfig.textColor}
               onUpdateSlice={handleUpdateSlice}
               onUpdatePad={handleUpdatePad}
+              onUpdateFill={handleUpdateFill}
+              onUpdateBgUrl={handleApplyBgUrl}
               onResetComponent={handleResetCurrent}
               isComponentDirty={isCurrentCompDirty}
             />
@@ -707,6 +815,7 @@ export default function App() {
             config={config}
             exportType={exportType}
             onSelectExportType={setExportType}
+            presetName={activePreset?.name}
           />
         </div>
       </main>

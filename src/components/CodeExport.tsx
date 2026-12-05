@@ -1,20 +1,23 @@
 import React, { useState } from 'react';
 import { AppConfig, ExportType } from '../types';
 import { generateCSS } from '../utils/cssGenerator';
-import { Copy, Check, Code, ShieldCheck } from 'lucide-react';
+import { Copy, Check, Code, ShieldCheck, Download } from 'lucide-react';
 
 interface CodeExportProps {
   config: AppConfig;
   exportType: ExportType;
   onSelectExportType: (type: ExportType) => void;
+  presetName?: string;
 }
 
 export const CodeExport: React.FC<CodeExportProps> = ({
   config,
   exportType,
   onSelectExportType,
+  presetName,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
   const code = generateCSS(config, exportType);
 
   const handleCopy = () => {
@@ -22,6 +25,25 @@ export const CodeExport: React.FC<CodeExportProps> = ({
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     });
+  };
+
+  // 下载生成的 CSS 为本地文件（.css 可直接拖进 Sully 使用）
+  const handleDownload = () => {
+    const rawName = (presetName || 'sully-bubble').trim();
+    const safeName = rawName.replace(/[\\/:*?"<>|\s]+/g, '-').replace(/-+/g, '-').slice(0, 40) || 'sully-bubble';
+    const d = new Date();
+    const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    const blob = new Blob([code], { type: 'text/css;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${safeName}-${exportType}-${stamp}.css`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    setDownloaded(true);
+    setTimeout(() => setDownloaded(false), 1800);
   };
 
   return (
@@ -40,9 +62,22 @@ export const CodeExport: React.FC<CodeExportProps> = ({
             className="text-xs font-black bg-[#f0f2f5] border-2 border-black rounded-lg px-3 py-1.5 text-black cursor-pointer shadow-[2px_2px_0px_#000] focus:outline-none"
           >
             <option value="sully">Sully 全局定制模板 (彻底修复语音/转账卡)</option>
-            <option value="float">Float 聊天室专用模板 (纯正 Float 类名规范)</option>
-            <option value="link">LINK 线上页模板 (全套组件颜色联动)</option>
           </select>
+
+          <button
+            type="button"
+            id="download-code-btn"
+            onClick={handleDownload}
+            className={`flex items-center gap-1.5 text-xs font-black px-3.5 py-1.5 rounded-lg border-2 border-black transition-all shadow-[2px_2px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none ${
+              downloaded
+                ? 'bg-emerald-600 text-white'
+                : 'bg-white text-black hover:bg-gray-100'
+            }`}
+            title="把生成的 CSS 保存为本地 .css 文件"
+          >
+            {downloaded ? <Check className="w-3.5 h-3.5" /> : <Download className="w-3.5 h-3.5" />}
+            <span>{downloaded ? '已下载！' : '下载 CSS'}</span>
+          </button>
 
           <button
             type="button"

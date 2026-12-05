@@ -334,18 +334,13 @@ export const MobileLivePreviewDock: React.FC<MobileLivePreviewDockProps> = ({
 
           {/* 平台模型 */}
           <div className="flex bg-[#e5e7eb] p-0.5 border border-black rounded-md">
-            {(['sully', 'float', 'link'] as const).map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => onSelectExportType(p)}
-                className={`px-1 py-0.5 rounded text-[9px] font-black transition-all ${
-                  exportType === p ? 'bg-black text-white' : 'text-gray-700'
-                }`}
-              >
-                {p === 'sully' ? 'Sully' : p === 'float' ? 'Float' : 'LINK'}
-              </button>
-            ))}
+            <button
+              type="button"
+              onClick={() => onSelectExportType('sully')}
+              className="px-1.5 py-0.5 rounded text-[9px] font-black bg-black text-white"
+            >
+              Sully
+            </button>
           </div>
 
           {/* 高度调节 */}

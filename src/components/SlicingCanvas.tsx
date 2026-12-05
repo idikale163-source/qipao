@@ -12,6 +12,8 @@ interface SlicingCanvasProps {
   textColor?: string;
   onUpdateSlice: (index: number, value: number) => void;
   onUpdatePad: (index: number, value: number) => void;
+  onUpdateFill?: (fill: 'border' | 'background' | 'both' | 'layer') => void;
+  onUpdateBgUrl?: (url: string) => void;
   onResetComponent?: () => void;
   isComponentDirty?: boolean;
 }
@@ -25,6 +27,8 @@ export const SlicingCanvas: React.FC<SlicingCanvasProps> = ({
   textColor = '#000000',
   onUpdateSlice,
   onUpdatePad,
+  onUpdateFill,
+  onUpdateBgUrl,
   onResetComponent,
   isComponentDirty,
 }) => {
@@ -37,6 +41,13 @@ export const SlicingCanvas: React.FC<SlicingCanvasProps> = ({
     natW: 160,
     natH: 120,
   });
+  const [bgUrlInput, setBgUrlInput] = useState('');
+  const handleBgUrlLoad = () => {
+    const t = bgUrlInput.trim();
+    if (!t || !onUpdateBgUrl) return;
+    onUpdateBgUrl(t);
+    setBgUrlInput('');
+  };
 
   const activeDragRef = useRef<{
     type: 'slice' | 'pad';
@@ -177,7 +188,14 @@ export const SlicingCanvas: React.FC<SlicingCanvasProps> = ({
   const isSliceMode = activeMode === 's';
 
   const roleLabel = activeRole === 'ai' ? '对方 (AI)' : '己方 (用户)';
-  const compLabel = activeComp === 'bubble' ? '💬 气泡' : activeComp === 'voice' ? '🎙️ 语音条' : '💰 转账卡';
+  const compLabel =
+    activeComp === 'bubble' ? '💬 气泡' :
+    activeComp === 'voice' ? '🎙️ 语音条' :
+    activeComp === 'transfer' ? '💰 转账卡' :
+    activeComp === 'receipt' ? '🧾 回执卡' :
+    activeComp === 'schedule' ? '📅 日程卡' :
+    activeComp === 'appcard' ? '🃏 App卡片' :
+    activeComp === 'psyche' ? '🧠 心象卡' : '组件';
 
   return (
     <div id="slicing-canvas-card" className="bg-white rounded-xl p-4 border-2 border-black shadow-[3px_3px_0px_#000] mb-4">
@@ -209,6 +227,80 @@ export const SlicingCanvas: React.FC<SlicingCanvasProps> = ({
       <div id="rule-tip" className="bg-amber-100 border-2 border-black text-black text-xs font-bold px-3.5 py-2.5 rounded-lg mb-3 leading-relaxed shadow-[2px_2px_0px_#000]">
         💡 <b className="font-black">切片法则</b>：红线外侧四角为「固定不拉伸区」；中间红框为纯色拉伸区以容纳文字与图元。可直接点击或拖动画布上的标线调整！
       </div>
+
+      {/* 卡片类：图片填充方式开关 */}
+      {(activeComp === 'receipt' || activeComp === 'schedule' || activeComp === 'appcard' || activeComp === 'psyche') && onUpdateFill && (
+        <div className="flex items-center gap-2 mb-3">
+          <span className="text-[11px] font-black text-black whitespace-nowrap">图片填充：</span>
+          <button
+            type="button"
+            onClick={() => onUpdateFill('border')}
+            className={`px-3 py-1 rounded-lg text-[11px] font-black border-2 border-black transition-all ${
+              currentComp.fill === 'border' ? 'bg-black text-white' : 'bg-white text-black'
+            }`}
+          >
+            ⬜ 九宫格边框
+          </button>
+          <button
+            type="button"
+            onClick={() => onUpdateFill('background')}
+            className={`px-3 py-1 rounded-lg text-[11px] font-black border-2 border-black transition-all ${
+              currentComp.fill !== 'border' && currentComp.fill !== 'both' ? 'bg-black text-white' : 'bg-white text-black'
+            }`}
+          >
+            🖼️ 图片背景
+          </button>
+          <button
+            type="button"
+            onClick={() => onUpdateFill('both')}
+            className={`px-3 py-1 rounded-lg text-[11px] font-black border-2 border-black transition-all ${
+              currentComp.fill === 'both' ? 'bg-black text-white' : 'bg-white text-black'
+            }`}
+          >
+            🖼️+⬜ 边框+背景
+          </button>
+          <button
+            type="button"
+            onClick={() => onUpdateFill('layer')}
+            className={`px-3 py-1 rounded-lg text-[11px] font-black border-2 border-black transition-all ${
+              currentComp.fill === 'layer' ? 'bg-black text-white' : 'bg-white text-black'
+            }`}
+          >
+            🧩 分层（推荐）
+          </button>
+        </div>
+      )}
+
+      {/* 卡片类：背景图独立输入（与边框图不同） */}
+      {(activeComp === 'receipt' || activeComp === 'schedule' || activeComp === 'appcard' || activeComp === 'psyche') && onUpdateBgUrl && (
+        <div className="flex items-center gap-1.5 mb-3">
+          <span className="text-[11px] font-black text-black whitespace-nowrap">背景图：</span>
+          <input
+            type="text"
+            placeholder={currentComp.bgUrl ? currentComp.bgUrl : '贴入背景图链接（留空则用边框图）'}
+            value={bgUrlInput}
+            onChange={(e) => setBgUrlInput(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && handleBgUrlLoad()}
+            className="flex-1 min-w-0 bg-white border-2 border-black rounded-lg px-2 py-1 text-[11px] font-bold text-gray-900 placeholder-gray-400 focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={handleBgUrlLoad}
+            className="text-[10px] font-black text-white bg-black border-2 border-black px-2 py-1 rounded-lg hover:bg-neutral-700 transition-colors"
+          >
+            加载
+          </button>
+          {currentComp.bgUrl && (
+            <button
+              type="button"
+              onClick={() => { onUpdateBgUrl(''); setBgUrlInput(''); }}
+              className="text-[10px] font-black text-black bg-white border-2 border-black px-2 py-1 rounded-lg hover:bg-gray-100 transition-colors"
+            >
+              清除
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Stage Canvas */}
       <div
@@ -636,6 +728,69 @@ export const SlicingCanvas: React.FC<SlicingCanvasProps> = ({
                 卡片切片实时渲染正常
               </div>
             </div>
+          )}
+
+          {(activeComp === 'receipt' || activeComp === 'schedule' || activeComp === 'appcard' || activeComp === 'psyche') && (
+            (() => {
+              const m = currentComp.fill || 'background';
+              const useBorder = m === 'border' || m === 'both';
+              const useBg = m === 'background' || m === 'both';
+              const useLayer = m === 'layer';
+              const fillKw = m === 'border' ? ' fill' : '';
+              const bws = calcSafeBw(currentComp.slice);
+              return (
+                <div
+                  className="box-border w-fit max-w-full text-xs font-medium select-none rounded-lg"
+                  style={{
+                    ...(useBorder
+                      ? {
+                          borderStyle: 'solid',
+                          borderColor: 'transparent',
+                          borderImageRepeat: 'stretch',
+                          borderImageSource: `url('${currentComp.url}')`,
+                          borderImageSlice: `${currentComp.slice[0]} ${currentComp.slice[1]} ${currentComp.slice[2]} ${currentComp.slice[3]}${fillKw}`,
+                          borderWidth: `${bws[0]}px ${bws[1]}px ${bws[2]}px ${bws[3]}px`,
+                          borderImageWidth: currentComp.patternScale,
+                        }
+                      : { border: 'none' }),
+                    ...((useBg || useLayer)
+                      ? {
+                          backgroundImage: `url('${currentComp.bgUrl || currentComp.url}')`,
+                          backgroundSize: 'cover',
+                          backgroundPosition: 'center',
+                          backgroundRepeat: 'no-repeat',
+                        }
+                      : {}),
+                    ...(useLayer ? { position: 'relative' as const, isolation: 'isolate' as const } : {}),
+                    padding: `${currentComp.pad[0]}px ${currentComp.pad[1]}px ${currentComp.pad[2]}px ${currentComp.pad[3]}px`,
+                    color: textColor,
+                  }}
+                >
+                  {useLayer && (
+                    <span
+                      aria-hidden
+                      style={{
+                        position: 'absolute',
+                        top: 0, left: 0, right: 0, bottom: 0,
+                        zIndex: 15,
+                        pointerEvents: 'none',
+                        borderStyle: 'solid',
+                        borderColor: 'transparent',
+                        borderImageRepeat: 'stretch',
+                        borderImageSource: `url('${currentComp.url}')`,
+                        borderImageSlice: `${currentComp.slice[0]} ${currentComp.slice[1]} ${currentComp.slice[2]} ${currentComp.slice[3]}`,
+                        borderWidth: `${bws[0]}px ${bws[1]}px ${bws[2]}px ${bws[3]}px`,
+                        borderImageWidth: currentComp.patternScale,
+                      }}
+                    />
+                  )}
+                  {activeComp === 'receipt' && '🧾 已收款 ¥520.00'}
+                  {activeComp === 'schedule' && '📅 日程变更 · 10:00 → 14:00'}
+                  {activeComp === 'appcard' && '🃏 App 卡片外壳预览'}
+                  {activeComp === 'psyche' && '🧠 心象卡 · 标题 / 预览 / 正文'}
+                </div>
+              );
+            })()
           )}
         </div>
       </div>

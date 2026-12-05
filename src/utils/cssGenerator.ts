@@ -75,7 +75,7 @@ export function getModalCss(config: AppConfig, _platform: 'sully' | 'link' = 'su
     return `/* -------------------------------------------------------
    5. 转账弹窗框体：用户选择保留系统原生白底圆角样式
    ------------------------------------------------------- */
-div[class*="fixed"][class*="inset-0"] {
+.sully-chat-transfer-overlay {
   background: rgba(0, 0, 0, 0.45) !important;
   backdrop-filter: blur(4px) !important;
   -webkit-backdrop-filter: blur(4px) !important;
@@ -92,13 +92,13 @@ div[class*="fixed"][class*="inset-0"] {
     return `/* -------------------------------------------------------
    5. 转账详情弹窗主体 (绑定【用户我方素材】)
    ------------------------------------------------------- */
-div[class*="fixed"][class*="inset-0"] {
+.sully-chat-transfer-overlay {
   background: rgba(0, 0, 0, 0.45) !important;
   backdrop-filter: blur(4px) !important;
   -webkit-backdrop-filter: blur(4px) !important;
 }
 
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] {
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog {
   border-radius: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
@@ -113,21 +113,21 @@ div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] {
   border-image-width: ${userScale} !important;
 }
 
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] > div:first-child {
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog > div:first-child {
   background: transparent !important;
   background-image: none !important;
   border-bottom: 1.5px dashed ${textColor} !important;
   color: ${textColor} !important;
 }
 
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] * {
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog * {
   color: ${textColor} !important;
   -webkit-text-fill-color: ${textColor} !important;
   text-shadow: none !important;
 }
 
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button.bg-gradient-to-r,
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button[class*="from-amber-400"] {
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog .sully-chat-transfer-accept,
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog .sully-chat-transfer-accept {
   background: ${textColor === '#ffffff' ? '#ffffff' : '#000000'} !important;
   color: ${textColor === '#ffffff' ? '#000000' : '#ffffff'} !important;
   -webkit-text-fill-color: ${textColor === '#ffffff' ? '#000000' : '#ffffff'} !important;
@@ -135,8 +135,8 @@ div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button[class*=
   border-radius: 8px !important;
 }
 
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button.bg-slate-100,
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button:not([class*="from-amber-400"]):not([class*="bg-gradient-to-r"]) {
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog .sully-chat-transfer-return,
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog .sully-chat-transfer-return {
   background: #ffffff !important;
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
@@ -161,15 +161,15 @@ div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button:not([cl
     return `/* -------------------------------------------------------
    5. 转账弹窗框体：双向智能嗅探 (AI待收款吃AI卡素材，我方发起吃用户卡素材)
    ------------------------------------------------------- */
-div[class*="fixed"][class*="inset-0"] {
+.sully-chat-transfer-overlay {
   background: rgba(0, 0, 0, 0.45) !important;
   backdrop-filter: blur(4px) !important;
   -webkit-backdrop-filter: blur(4px) !important;
 }
 
 /* 场景 A: AI 待收款弹窗 (含有确认收款按钮或未收标识) -> 匹配 AI 转账卡素材 */
-div[class*="fixed"][class*="inset-0"]:has(button.bg-gradient-to-r) div[class*="max-w-[320px]"],
-div[class*="fixed"][class*="inset-0"]:has(button[class*="from-amber-400"]) div[class*="max-w-[320px]"] {
+.sully-chat-transfer-overlay:has(.sully-chat-transfer-accept) .sully-chat-transfer-dialog,
+.sully-chat-transfer-overlay:has(.sully-chat-transfer-accept) .sully-chat-transfer-dialog {
   border-radius: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
@@ -184,23 +184,23 @@ div[class*="fixed"][class*="inset-0"]:has(button[class*="from-amber-400"]) div[c
   border-image-width: ${aiScale} !important;
 }
 
-div[class*="fixed"][class*="inset-0"]:has(button.bg-gradient-to-r) div[class*="max-w-[320px]"] > div:first-child,
-div[class*="fixed"][class*="inset-0"]:has(button[class*="from-amber-400"]) div[class*="max-w-[320px]"] > div:first-child {
+.sully-chat-transfer-overlay:has(.sully-chat-transfer-accept) .sully-chat-transfer-dialog > div:first-child,
+.sully-chat-transfer-overlay:has(.sully-chat-transfer-accept) .sully-chat-transfer-dialog > div:first-child {
   background: transparent !important;
   background-image: none !important;
   border-bottom: 1.5px dashed ${aiTextColor} !important;
   color: ${aiTextColor} !important;
 }
 
-div[class*="fixed"][class*="inset-0"]:has(button.bg-gradient-to-r) div[class*="max-w-[320px]"] *,
-div[class*="fixed"][class*="inset-0"]:has(button[class*="from-amber-400"]) div[class*="max-w-[320px]"] * {
+.sully-chat-transfer-overlay:has(.sully-chat-transfer-accept) .sully-chat-transfer-dialog *,
+.sully-chat-transfer-overlay:has(.sully-chat-transfer-accept) .sully-chat-transfer-dialog * {
   color: ${aiTextColor} !important;
   -webkit-text-fill-color: ${aiTextColor} !important;
   text-shadow: none !important;
 }
 
 /* 场景 B: 用户我方发起转账或查看详情 -> 匹配 用户转账卡素材 */
-div[class*="fixed"][class*="inset-0"]:not(:has(button.bg-gradient-to-r)):not(:has(button[class*="from-amber-400"])) div[class*="max-w-[320px]"] {
+.sully-chat-transfer-overlay:not(:has(.sully-chat-transfer-accept)):not(:has(.sully-chat-transfer-accept)) .sully-chat-transfer-dialog {
   border-radius: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
@@ -215,21 +215,21 @@ div[class*="fixed"][class*="inset-0"]:not(:has(button.bg-gradient-to-r)):not(:ha
   border-image-width: ${userScale} !important;
 }
 
-div[class*="fixed"][class*="inset-0"]:not(:has(button.bg-gradient-to-r)):not(:has(button[class*="from-amber-400"])) div[class*="max-w-[320px]"] > div:first-child {
+.sully-chat-transfer-overlay:not(:has(.sully-chat-transfer-accept)):not(:has(.sully-chat-transfer-accept)) .sully-chat-transfer-dialog > div:first-child {
   background: transparent !important;
   background-image: none !important;
   border-bottom: 1.5px dashed ${userTextColor} !important;
   color: ${userTextColor} !important;
 }
 
-div[class*="fixed"][class*="inset-0"]:not(:has(button.bg-gradient-to-r)):not(:has(button[class*="from-amber-400"])) div[class*="max-w-[320px]"] * {
+.sully-chat-transfer-overlay:not(:has(.sully-chat-transfer-accept)):not(:has(.sully-chat-transfer-accept)) .sully-chat-transfer-dialog * {
   color: ${userTextColor} !important;
   -webkit-text-fill-color: ${userTextColor} !important;
   text-shadow: none !important;
 }
 
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button.bg-gradient-to-r,
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button[class*="from-amber-400"] {
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog .sully-chat-transfer-accept,
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog .sully-chat-transfer-accept {
   background: #000000 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
@@ -237,8 +237,8 @@ div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button[class*=
   border-radius: 8px !important;
 }
 
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button.bg-slate-100,
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button:not([class*="from-amber-400"]):not([class*="bg-gradient-to-r"]) {
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog .sully-chat-transfer-return,
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog .sully-chat-transfer-return {
   background: #ffffff !important;
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
@@ -257,13 +257,13 @@ div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button:not([cl
   return `/* -------------------------------------------------------
    5. 转账详情弹窗主体 (统一绑定【AI 对方素材】)
    ------------------------------------------------------- */
-div[class*="fixed"][class*="inset-0"] {
+.sully-chat-transfer-overlay {
   background: rgba(0, 0, 0, 0.45) !important;
   backdrop-filter: blur(4px) !important;
   -webkit-backdrop-filter: blur(4px) !important;
 }
 
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] {
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog {
   border-radius: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
@@ -278,21 +278,21 @@ div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] {
   border-image-width: ${aiScale} !important;
 }
 
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] > div:first-child {
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog > div:first-child {
   background: transparent !important;
   background-image: none !important;
   border-bottom: 1.5px dashed ${textColor} !important;
   color: ${textColor} !important;
 }
 
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] * {
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog * {
   color: ${textColor} !important;
   -webkit-text-fill-color: ${textColor} !important;
   text-shadow: none !important;
 }
 
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button.bg-gradient-to-r,
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button[class*="from-amber-400"] {
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog .sully-chat-transfer-accept,
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog .sully-chat-transfer-accept {
   background: #000000 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
@@ -300,8 +300,8 @@ div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button[class*=
   border-radius: 8px !important;
 }
 
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button.bg-slate-100,
-div[class*="fixed"][class*="inset-0"] div[class*="max-w-[320px]"] button:not([class*="from-amber-400"]):not([class*="bg-gradient-to-r"]) {
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog .sully-chat-transfer-return,
+.sully-chat-transfer-overlay .sully-chat-transfer-dialog .sully-chat-transfer-return {
   background: #ffffff !important;
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
@@ -336,11 +336,162 @@ export function generateSullyCSS(config: AppConfig): string {
     ? '#000000'
     : (user.textColor || '#ffffff');
 
-  // 回执卡：复用转账卡素材与切片，不单独配置
-  const receiptAiSrc = aiTransfer.url;
-  const receiptAiSlice = aiTransfer.slice;
-  const receiptUserSrc = userTransfer.url;
-  const receiptUserSlice = userTransfer.slice;
+  // 回执卡 / 日程卡 / App卡 / 心象卡：各自独立配置（未设置则回退到转账卡素材）
+  const aiReceipt = ai.receipt || { url: aiTransfer.url, slice: aiTransfer.slice, pad: [3,10,5,10], patternScale: aiTransfer.patternScale, fill: 'background' };
+  const userReceipt = user.receipt || { url: userTransfer.url, slice: userTransfer.slice, pad: [3,10,5,10], patternScale: userTransfer.patternScale, fill: 'background' };
+  const aiSchedule = ai.schedule || { url: aiTransfer.url, slice: aiTransfer.slice, pad: [10,16,10,16], patternScale: aiTransfer.patternScale, fill: 'background' };
+  const aiAppcard = ai.appcard || { url: aiTransfer.url, slice: aiTransfer.slice, pad: [14,16,16,16], patternScale: aiTransfer.patternScale, fill: 'background' };
+  const aiPsyche = ai.psyche || { url: aiTransfer.url, slice: aiTransfer.slice, pad: [6,16,14,16], patternScale: aiTransfer.patternScale, fill: 'background' };
+  const bwAiReceipt = calcTransferBw(aiReceipt.slice);
+  const bwUserReceipt = calcTransferBw(userReceipt.slice);
+  const bwAiSchedule = calcTransferBw(aiSchedule.slice);
+  const bwAiAppcard = calcTransferBw(aiAppcard.slice);
+  const bwAiPsyche = calcTransferBw(aiPsyche.slice);
+
+  // 卡片填充方式：
+  //  'background' -> 仅图片铺满内部
+  //  'border'     -> 仅九宫格边框（slice 带 fill，中间也被边框图填充）
+  //  'both'       -> 九宫格边框（slice 不带 fill，中间透明）+ 图片背景叠加（同层）
+  //  'layer'      -> 双层：本体铺背景图，::before 独立层画边框（互不干扰）
+  const cardBlock = (sel: string, cfg: any, bw: QuadrantValues, color: string, excludeSel?: string) => {
+    const mode = cfg.fill || 'background';
+    const useBorder = mode === 'border' || mode === 'both';
+    const useBg = mode === 'background' || mode === 'both';
+    const fillKw = mode === 'border' ? ' fill' : '';
+    // 可选：排除某个含特定子元素的实例（如 .sully-chat-card-surface 需排除内含转账卡的）
+    const ex = excludeSel ? `:not(:has(${excludeSel}))` : '';
+    const S = sel.split(',').map(s => s.trim() + ex).join(',\n');
+
+    // ---- 分层模式：背景铺本体，边框独立 ::before ----
+    if (mode === 'layer') {
+      const bgSrc = cfg.bgUrl || cfg.url;
+      return `${S} {
+  position: relative !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: ${cfg.pad[0]}px ${cfg.pad[1]}px ${cfg.pad[2]}px ${cfg.pad[3]}px !important;
+  background-image: url('${bgSrc}') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.12) !important;
+  isolation: isolate !important;
+}
+${S} > div,
+${S} > div > div {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+${S}::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 15 !important;
+  pointer-events: none !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-image-repeat: stretch !important;
+  border-width: ${bw[0]}px ${bw[1]}px ${bw[2]}px ${bw[3]}px !important;
+  border-image-source: url('${cfg.url}') !important;
+  border-image-slice: ${cfg.slice[0]} ${cfg.slice[1]} ${cfg.slice[2]} ${cfg.slice[3]} !important;
+  border-image-width: ${cfg.patternScale} !important;
+}
+${S} * {
+  background-color: transparent !important;
+  text-shadow: none !important;
+  color: ${color} !important;
+  -webkit-text-fill-color: ${color} !important;
+}`;
+    }
+
+    let css = `${S} {
+  position: relative !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  border-radius: 0 !important;
+  padding: ${cfg.pad[0]}px ${cfg.pad[1]}px ${cfg.pad[2]}px ${cfg.pad[3]}px !important;
+`;
+    if (useBorder) {
+      css += `  border-style: solid !important;
+  border-color: transparent !important;
+  border-image-repeat: stretch !important;
+  border-width: ${bw[0]}px ${bw[1]}px ${bw[2]}px ${bw[3]}px !important;
+  border-image-source: url('${cfg.url}') !important;
+  border-image-slice: ${cfg.slice[0]} ${cfg.slice[1]} ${cfg.slice[2]} ${cfg.slice[3]}${fillKw} !important;
+  border-image-width: ${cfg.patternScale} !important;
+`;
+    } else {
+      css += `  border: none !important;
+`;
+    }
+    if (useBg) {
+      const bgSrc = cfg.bgUrl || cfg.url;
+      css += `  background-image: url('${bgSrc}') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.12) !important;
+`;
+    } else {
+      css += `  background: transparent !important;
+  box-shadow: none !important;
+`;
+    }
+    css += `}
+/* 直接点名官方内容区类名，清掉内容区自带的圆角白底/描边
+   关键：对"本体 + 全部子孙"通配清除（彼方/HTML 的内框来自深层子孙），
+   但必须排除含转账卡的实例（否则转账卡背景被清导致卡片消失）*/
+.sully-chat-card-content:not(:has(.sully-chat-transfer-card)),
+.sully-chat-card-content:not(:has(.sully-chat-transfer-card)) * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+${S} > div,
+${S} > div > div,
+${S} > div > div > div {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+/* 清除卡片内部子容器自带的伪元素装饰（灰框/描边多来自这里） */
+${S} > div::before,
+${S} > div::after,
+${S} > div > div::before,
+${S} > div > div::after {
+  content: none !important;
+  border: none !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  display: none !important;
+}
+${S} * {
+  background-color: transparent !important;
+  text-shadow: none !important;
+  color: ${color} !important;
+  -webkit-text-fill-color: ${color} !important;
+}`;
+    return css;
+  };
 
   return `/* =======================================================
    Sully 全局视觉定制方案 (官方标准单层盒模型直出版)
@@ -541,11 +692,9 @@ export function generateSullyCSS(config: AppConfig): string {
 }
 
 /* -------------------------------------------------------
-   3. 转账卡片组件 (严格限定转账卡自身，绝不波及其他卡片)
+   3. 转账卡片 (.sully-chat-transfer-card 官方类名 · 白名单合规)
    ------------------------------------------------------- */
-div[class*="w-64"][class*="rounded-2xl"][class*="p-4"],
-.sully-transfer-card,
-.msg-transfer-card {
+.sully-chat-transfer-card {
   position: relative !important;
   overflow: visible !important;
   background: transparent !important;
@@ -555,145 +704,173 @@ div[class*="w-64"][class*="rounded-2xl"][class*="p-4"],
   border-radius: 0 !important;
   box-shadow: none !important;
   border-image-repeat: stretch !important;
+  box-sizing: border-box !important;
+  border-width: ${bwAiTransfer[0]}px ${bwAiTransfer[1]}px ${bwAiTransfer[2]}px ${bwAiTransfer[3]}px !important;
+  border-image-source: url('${aiTransfer.url}') !important;
+  border-image-slice: ${aiTransfer.slice[0]} ${aiTransfer.slice[1]} ${aiTransfer.slice[2]} ${aiTransfer.slice[3]} fill !important;
   border-image-width: ${aiTransfer.patternScale} !important;
   padding: ${aiTransfer.pad[0]}px ${aiTransfer.pad[1]}px ${aiTransfer.pad[2]}px ${aiTransfer.pad[3]}px !important;
-  box-sizing: border-box !important;
 }
 
-div[class*="w-64"][class*="rounded-2xl"] *,
-.sully-transfer-card *,
-.msg-transfer-card * {
+.sully-chat-transfer-card * {
   text-shadow: none !important;
   color: ${aiTransferTextColor} !important;
   -webkit-text-fill-color: ${aiTransferTextColor} !important;
 }
 
-/* 4.1 AI 对方转账卡 (默认 / 居左) */
-div[class*="w-64"][class*="rounded-2xl"][class*="p-4"],
-.sully-bubble-ai div[class*="w-64"][class*="rounded-2xl"],
-div[class*="flex"]:not([class*="justify-end"]) > div[class*="w-64"][class*="rounded-2xl"],
-.sully-chat-messages > div:not([class*="justify-end"]) div[class*="w-64"][class*="rounded-2xl"],
-#bubble-ai-transfer-card {
-  border-width: ${bwAiTransfer[0]}px ${bwAiTransfer[1]}px ${bwAiTransfer[2]}px ${bwAiTransfer[3]}px !important;
-  border-image-source: url('${aiTransfer.url}') !important;
-  border-image-slice: ${aiTransfer.slice[0]} ${aiTransfer.slice[1]} ${aiTransfer.slice[2]} ${aiTransfer.slice[3]} fill !important;
-  border-image-repeat: stretch !important;
-  border-image-width: ${aiTransfer.patternScale} !important;
-  padding: ${aiTransfer.pad[0]}px ${aiTransfer.pad[1]}px ${aiTransfer.pad[2]}px ${aiTransfer.pad[3]}px !important;
-}
-
-/* 4.2 用户发送方转账卡 (紧随其后声明，精准覆盖用户端右侧卡片) */
-.sully-bubble-user div[class*="w-64"][class*="rounded-2xl"],
-div[class*="justify-end"] div[class*="w-64"][class*="rounded-2xl"],
-div[class*="flex-row-reverse"] div[class*="w-64"][class*="rounded-2xl"],
-div[class*="self-end"] div[class*="w-64"][class*="rounded-2xl"],
-div[class*="ml-auto"] div[class*="w-64"][class*="rounded-2xl"],
-div[class*="w-64"][class*="rounded-2xl"][class*="ml-auto"],
-div[class*="w-64"][class*="rounded-2xl"][class*="self-end"],
-.sully-chat-messages > div[class*="justify-end"] div[class*="w-64"][class*="rounded-2xl"],
-#bubble-user-transfer-card {
+/* 3.2 用户发送方转账卡 (靠官方消息容器类名区分左右，高权重覆盖) */
+.sully-chat-message-user .sully-chat-transfer-card {
   border-width: ${bwUserTransfer[0]}px ${bwUserTransfer[1]}px ${bwUserTransfer[2]}px ${bwUserTransfer[3]}px !important;
   border-image-source: url('${userTransfer.url}') !important;
   border-image-slice: ${userTransfer.slice[0]} ${userTransfer.slice[1]} ${userTransfer.slice[2]} ${userTransfer.slice[3]} fill !important;
-  border-image-repeat: stretch !important;
   border-image-width: ${userTransfer.patternScale} !important;
   padding: ${userTransfer.pad[0]}px ${userTransfer.pad[1]}px ${userTransfer.pad[2]}px ${userTransfer.pad[3]}px !important;
 }
 
-.sully-bubble-user div[class*="w-64"][class*="rounded-2xl"] *,
-div[class*="justify-end"] div[class*="w-64"][class*="rounded-2xl"] *,
-div[class*="flex-row-reverse"] div[class*="w-64"][class*="rounded-2xl"] *,
-div[class*="self-end"] div[class*="w-64"][class*="rounded-2xl"] *,
-div[class*="ml-auto"] div[class*="w-64"][class*="rounded-2xl"] *,
-div[class*="w-64"][class*="rounded-2xl"][class*="ml-auto"] *,
-div[class*="w-64"][class*="rounded-2xl"][class*="self-end"] *,
-.sully-chat-messages > div[class*="justify-end"] div[class*="w-64"][class*="rounded-2xl"] *,
-#bubble-user-transfer-card * {
+.sully-chat-message-user .sully-chat-transfer-card * {
   text-shadow: none !important;
   color: ${userTransferTextColor} !important;
   -webkit-text-fill-color: ${userTransferTextColor} !important;
 }
 
-div[class*="w-64"][class*="rounded-2xl"] > div,
-.sully-transfer-top,
-.sully-transfer-bottom {
+/* 3.3 转账卡内层容器透明 */
+.sully-chat-transfer-card > div {
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;
 }
 
-div[class*="w-64"][class*="rounded-2xl"] [class*="rounded-full"],
-.sully-transfer-card [class*="rounded-full"] {
+/* 3.4 转账卡内圆形图标 */
+.sully-chat-transfer-card [class*="rounded-full"] {
   border: 1.5px solid #222222 !important;
   background: #ffffff !important;
   background-color: #ffffff !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
 }
 
-/* 外层气泡包含转账卡时隐藏自身边框，防止双层边框冲突 */
-.sully-bubble-ai:has(div[class*="w-64"][class*="rounded-2xl"]),
-.sully-bubble-user:has(div[class*="w-64"][class*="rounded-2xl"]) {
+/* 3.5 外层气泡包含转账卡时隐藏自身边框，防止双层边框冲突 */
+.sully-bubble-ai:has(.sully-chat-transfer-card),
+.sully-chat-message-ai .sully-bubble-ai:has(.sully-chat-transfer-card),
+.sully-bubble-user:has(.sully-chat-transfer-card),
+.sully-chat-message-user .sully-bubble-user:has(.sully-chat-transfer-card) {
   background: transparent !important;
+  background-color: transparent !important;
   border: none !important;
+  border-width: 0 !important;
   border-image: none !important;
+  border-image-source: none !important;
   box-shadow: none !important;
   padding: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 3.6 转账卡内部所有层级彻底透明（去掉自带灰框/白底） */
+.sully-chat-transfer-card > div,
+.sully-chat-transfer-card > div > div,
+.sully-chat-transfer-card > div > div > div {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
 ${getModalCss(config, 'sully')}
 
 /* -------------------------------------------------------
-   6. 收款 / 退回回执小卡片 (复用转账卡素材，左右分端自动匹配)
+   6. 收款 / 退回回执小卡片 (.sully-chat-transfer-receipt 官方类名)
    ------------------------------------------------------- */
+${cardBlock('.sully-chat-transfer-receipt', aiReceipt, bwAiReceipt, aiTransferTextColor)}
 
-/* 6.1 回执基础盒模型重置 */
-div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"][class*="from-emerald-50"],
-div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"][class*="from-slate-50"] {
+${cardBlock('.sully-chat-message-user .sully-chat-transfer-receipt', userReceipt, bwUserReceipt, userTransferTextColor)}
+
+/* -------------------------------------------------------
+   7. 日程变更卡 (.sully-schedule-change 官方类名)
+   ------------------------------------------------------- */
+${cardBlock('.sully-schedule-change', aiSchedule, bwAiSchedule, aiTransferTextColor)}
+
+/* -------------------------------------------------------
+   8. App 卡片统一外壳 (.sully-chat-card-surface 官方类名)
+   注意：卡片内部内容处于沙盒 iframe，仅能调整外壳
+   HTML 卡（data-card-kind="html_card"）不要任何外框包裹，保持原生
+   ------------------------------------------------------- */
+/* 8.1 HTML 卡片：完全清空，原样裸露 */
+.sully-chat-card[data-card-kind="html_card"] .sully-chat-card-surface,
+.sully-chat-card-surface:has(+ .sully-chat-card[data-card-kind="html_card"]),
+.sully-chat-card[data-card-kind="html_card"] {
+  background: none !important;
+  background-image: none !important;
+  border: none !important;
+  border-image: none !important;
+  border-image-source: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+.sully-chat-card[data-card-kind="html_card"] .sully-chat-card-surface::before,
+.sully-chat-card[data-card-kind="html_card"] .sully-chat-card-surface::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* 8.2 其余 App 卡（小红书/彼方/MATCH 等）：要边框 */
+${cardBlock('.sully-chat-card-surface', aiAppcard, bwAiAppcard, aiTransferTextColor, '.sully-chat-transfer-card')}
+
+/* -------------------------------------------------------
+   9. 心象卡 (.sully-psyche-card 官方类名，保留折叠/展开可读性)
+   ------------------------------------------------------- */
+${cardBlock('.sully-psyche-card', aiPsyche, bwAiPsyche, aiTransferTextColor)}
+
+/* -------------------------------------------------------
+   10. 语音条 (.sully-voice-bar 官方类名，AI/用户分端)
+   ------------------------------------------------------- */
+.sully-chat-message-ai .sully-voice-bar {
   position: relative !important;
-  display: flex !important;
-  align-items: center !important;
-  width: fit-content !important;
-  min-height: 30px !important;
+  box-sizing: border-box !important;
   overflow: visible !important;
   background: transparent !important;
-  background-color: transparent !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
   border-style: solid !important;
   border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   border-image-repeat: stretch !important;
+  border-width: ${bwAiVoice[0]}px ${bwAiVoice[1]}px ${bwAiVoice[2]}px ${bwAiVoice[3]}px !important;
+  border-image-source: url('${aiVoice.url}') !important;
+  border-image-slice: ${aiVoice.slice[0]} ${aiVoice.slice[1]} ${aiVoice.slice[2]} ${aiVoice.slice[3]} fill !important;
+  border-image-width: ${aiVoice.patternScale} !important;
+  padding: ${aiVoice.pad[0]}px ${aiVoice.pad[1]}px ${aiVoice.pad[2]}px ${aiVoice.pad[3]}px !important;
+  color: ${aiTransferTextColor} !important;
+  -webkit-text-fill-color: ${aiTransferTextColor} !important;
+}
+.sully-chat-message-ai .sully-voice-bar * {
+  color: ${aiTransferTextColor} !important;
+  -webkit-text-fill-color: ${aiTransferTextColor} !important;
+}
+
+.sully-chat-message-user .sully-voice-bar {
+  position: relative !important;
   box-sizing: border-box !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-image-repeat: stretch !important;
+  border-width: ${bwUserVoice[0]}px ${bwUserVoice[1]}px ${bwUserVoice[2]}px ${bwUserVoice[3]}px !important;
+  border-image-source: url('${userVoice.url}') !important;
+  border-image-slice: ${userVoice.slice[0]} ${userVoice.slice[1]} ${userVoice.slice[2]} ${userVoice.slice[3]} fill !important;
+  border-image-width: ${userVoice.patternScale} !important;
+  padding: ${userVoice.pad[0]}px ${userVoice.pad[1]}px ${userVoice.pad[2]}px ${userVoice.pad[3]}px !important;
+  color: ${userTransferTextColor} !important;
+  -webkit-text-fill-color: ${userTransferTextColor} !important;
 }
-
-/* 6.2 默认命中 (居左 / AI 对方) -> 复用 AI 转账卡素材 */
-div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"][class*="from-emerald-50"],
-div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"][class*="from-slate-50"] {
-  border-width: ${bwAiTransfer[0]}px ${bwAiTransfer[1]}px ${bwAiTransfer[2]}px ${bwAiTransfer[3]}px !important;
-  border-image-source: url('${receiptAiSrc}') !important;
-  border-image-slice: ${receiptAiSlice[0]} ${receiptAiSlice[1]} ${receiptAiSlice[2]} ${receiptAiSlice[3]} fill !important;
-  border-image-width: ${aiTransfer.patternScale} !important;
-  padding: 3px 10px 4px 10px !important;
-}
-
-/* 6.3 居右 (我方用户) -> 复用 用户转账卡素材 (高权重覆盖 6.2) */
-div[class*="justify-end"] div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"][class*="from-emerald-50"],
-div[class*="justify-end"] div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"][class*="from-slate-50"],
-div[class*="flex-row-reverse"] div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"][class*="from-emerald-50"],
-div[class*="flex-row-reverse"] div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"][class*="from-slate-50"],
-div[class*="self-end"] div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"][class*="from-emerald-50"],
-div[class*="self-end"] div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"][class*="from-slate-50"],
-div[class*="ml-auto"] div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"][class*="from-emerald-50"],
-div[class*="ml-auto"] div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"][class*="from-slate-50"] {
-  border-width: ${bwUserTransfer[0]}px ${bwUserTransfer[1]}px ${bwUserTransfer[2]}px ${bwUserTransfer[3]}px !important;
-  border-image-source: url('${receiptUserSrc}') !important;
-  border-image-slice: ${receiptUserSlice[0]} ${receiptUserSlice[1]} ${receiptUserSlice[2]} ${receiptUserSlice[3]} fill !important;
-  border-image-width: ${userTransfer.patternScale} !important;
-  padding: 3px 10px 4px 10px !important;
-}
-
-/* 6.4 回执内文字：跟随对应端转账卡文字色 */
-div[class*="rounded-2xl"][class*="shadow-sm"][class*="border"][class*="w-fit"] * {
-  text-shadow: none !important;
+.sully-chat-message-user .sully-voice-bar * {
+  color: ${userTransferTextColor} !important;
+  -webkit-text-fill-color: ${userTransferTextColor} !important;
 }
 
 /* -------------------------------------------------------

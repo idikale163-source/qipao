@@ -196,33 +196,9 @@ export const PreviewSection: React.FC<PreviewSectionProps> = ({
                   ? 'bg-black text-white shadow-xs'
                   : 'text-gray-700 hover:text-black'
               }`}
-              title="切换为 Sully 单层真实盒模型（border-image 作用于气泡自身）"
+              title="Sully 单层真实盒模型（border-image 作用于气泡自身）"
             >
               Sully 原生
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectExportType?.('float')}
-              className={`px-2 py-0.5 rounded text-[10px] font-black transition-all ${
-                currentPlatform === 'float'
-                  ? 'bg-black text-white shadow-xs'
-                  : 'text-gray-700 hover:text-black'
-              }`}
-              title="切换为 Float 原生聊天室盒模型（包含 .chat-markdown 嵌套结构）"
-            >
-              Float 原生
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectExportType?.('link')}
-              className={`px-2 py-0.5 rounded text-[10px] font-black transition-all ${
-                currentPlatform === 'link'
-                  ? 'bg-black text-white shadow-xs'
-                  : 'text-gray-700 hover:text-black'
-              }`}
-              title="切换为 LINK ::before 双层隔离盒模型"
-            >
-              LINK 线上
             </button>
           </div>
         </div>
@@ -276,22 +252,6 @@ export const PreviewSection: React.FC<PreviewSectionProps> = ({
               📌 <b>Sully 单层真实盒模型</b>：九宫格直接挂在气泡容器上，真实文字外距 = <b>边框厚度({bwAi[0]}px) + 内边距({ai.pad[0]}px)</b>。
             </span>
             <span className="text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-black border border-blue-300 shrink-0">Sully 实景</span>
-          </>
-        )}
-        {currentPlatform === 'float' && (
-          <>
-            <span className="text-purple-950 leading-snug">
-              📌 <b>Float 原生盒模型</b>：单层容器直接挂载，内部嵌套 <code>.chat-markdown</code>，精准还原 Float 聊天室行高与边界。
-            </span>
-            <span className="text-[10px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-black border border-purple-300 shrink-0">Float 实景</span>
-          </>
-        )}
-        {currentPlatform === 'link' && (
-          <>
-            <span className="text-emerald-950 leading-snug">
-              📌 <b>LINK 线上隔离模型</b>：九宫格置于 <code>::before</code> 绝对定位伪元素层，文字间距完全仅由 <b>内边距({ai.pad[0]}px)</b> 控制。
-            </span>
-            <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-black border border-emerald-300 shrink-0">LINK 线上</span>
           </>
         )}
       </div>
