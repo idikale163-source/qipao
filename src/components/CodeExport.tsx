@@ -37,7 +37,9 @@ export const CodeExport: React.FC<CodeExportProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${safeName}-${exportType}-${stamp}.css`;
+    // 预设名若已含平台名则不重复拼接
+    const hasType = safeName.toLowerCase().includes(exportType);
+    a.download = `${hasType ? safeName : `${safeName}-${exportType}`}-${stamp}.css`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
