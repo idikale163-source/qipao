@@ -56,7 +56,7 @@ export const CodeExport: React.FC<CodeExportProps> = ({
           <Code className="w-4 h-4 text-black" />
           <h2 className="text-xs font-black text-black uppercase tracking-wider">生成完整 CSS 代码 (全组件修复联动版)</h2>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select
             id="export-type-select"
             value={exportType}
